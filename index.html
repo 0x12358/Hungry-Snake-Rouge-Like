@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重生之蛇命由蛇不由人</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>重生之蛇命由蛇不由人</h1>
+        <div class="game-info">
+            <div class="score">分数: <span id="score">0</span></div>
+            <div class="high-score">最高分: <span id="high-score">0</span></div>
+            <div class="tokens">游戏积分: <span id="tokens">0</span></div>
+        </div>
+        <div class="game-controls">
+            <button id="start-btn">开始游戏</button>
+            <button id="pause-btn">暂停</button>
+            <button id="restart-btn">重新开始</button>
+            <button id="shop-btn">皮肤商店</button>
+        </div>
+        <canvas id="game-board" width="400" height="400"></canvas>
+        <div class="game-instructions">
+            <h3>游戏说明:</h3>
+            <p>1. 使用键盘方向键 ↑ ↓ ← → 控制蛇的移动</p>
+            <p>2. 吃到食物可以增加分数和蛇的长度</p>
+            <p>3. 穿过边界可以从另一侧出现</p>
+            <p>4. 随机出现的盲盒可以获得超能力</p>
+            <p>5. 游戏结束后可以获得游戏积分用于购买皮肤</p>
+        </div>
+    </div>
+    
+    <!-- 皮肤商店弹窗 -->
+    <div id="skin-shop" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>皮肤商店</h2>
+            <div class="tokens-display">当前游戏积分: <span id="shop-tokens">0</span></div>
+            <div class="skins-container">
+                <div class="skin-item" data-skin="default">
+                    <div class="skin-preview default"></div>
+                    <div class="skin-info">
+                        <div class="skin-name">默认</div>
+                        <div class="skin-price">免费</div>
+                        <button class="skin-select-btn" data-skin="default">选择</button>
+                    </div>
+                </div>
+                <div class="skin-item" data-skin="rainbow">
+                    <div class="skin-preview rainbow"></div>
+                    <div class="skin-info">
+                        <div class="skin-name">彩虹</div>
+                        <div class="skin-price">0 游戏积分</div>
+                        <button class="skin-buy-btn" data-skin="rainbow" data-price="0">购买</button>
+                        <button class="skin-select-btn" data-skin="rainbow">选择</button>
+                    </div>
+                </div>
+                <div class="skin-item" data-skin="gold">
+                    <div class="skin-preview gold"></div>
+                    <div class="skin-info">
+                        <div class="skin-name">金色</div>
+                        <div class="skin-price">100 游戏积分</div>
+                        <button class="skin-buy-btn" data-skin="gold" data-price="100">购买</button>
+                        <button class="skin-select-btn" data-skin="gold">选择</button>
+                    </div>
+                </div>
+                <div class="skin-item" data-skin="neon">
+                    <div class="skin-preview neon"></div>
+                    <div class="skin-info">
+                        <div class="skin-name">霓虹</div>
+                        <div class="skin-price">150 游戏积分</div>
+                        <button class="skin-buy-btn" data-skin="neon" data-price="150">购买</button>
+                        <button class="skin-select-btn" data-skin="neon">选择</button>
+                    </div>
+                </div>
+                <div class="skin-item" data-skin="pixel">
+                    <div class="skin-preview pixel"></div>
+                    <div class="skin-info">
+                        <div class="skin-name">像素</div>
+                        <div class="skin-price">200 游戏积分</div>
+                        <button class="skin-buy-btn" data-skin="pixel" data-price="200">购买</button>
+                        <button class="skin-select-btn" data-skin="pixel">选择</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

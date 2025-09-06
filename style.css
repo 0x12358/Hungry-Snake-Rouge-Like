@@ -1,0 +1,314 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background-color: #0a0a0a;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230a0a0a"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%23222" stroke-width="1"/></svg>');
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #ccc;
+    position: relative;
+}
+
+.game-container {
+    background-color: #1a1a1a;
+    border-radius: 0;
+    border: 2px solid #ff6600;
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.3), inset 0 0 10px rgba(255, 102, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    color: #ff6600;
+    margin-bottom: 20px;
+    font-size: 28px;
+    text-shadow: 0 0 5px rgba(255, 102, 0, 0.7);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ccc;
+    background-color: #222;
+    padding: 10px;
+    border-left: 3px solid #ff6600;
+}
+
+.game-controls {
+    margin-bottom: 15px;
+}
+
+button {
+    background-color: #333;
+    color: #ff6600;
+    border: 1px solid #ff6600;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #ff6600;
+    color: #000;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.7);
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+#game-board {
+    background-color: #000;
+    border: 2px solid #ff6600;
+    border-radius: 0;
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 0 15px rgba(255, 102, 0, 0.5);
+}
+
+.game-instructions {
+    margin-top: 20px;
+    text-align: left;
+    padding: 10px;
+    background-color: #222;
+    border-radius: 0;
+    border-left: 3px solid #ff6600;
+    color: #ccc;
+}
+
+.game-instructions h3 {
+    color: #ff6600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.game-instructions p {
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #ccc;
+    border-bottom: 1px dotted #333;
+    padding-bottom: 5px;
+}
+
+.game-instructions .mystery-box-info {
+    font-size: 14px;
+    color: #ccc;
+    border-bottom: 1px dotted #333;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+}
+
+@media (max-width: 500px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    #game-board {
+        width: 100%;
+        height: auto;
+    }
+    
+    .game-controls button {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+}
+
+/* 皮肤商店样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 0;
+    border: 2px solid #ff6600;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.3), inset 0 0 10px rgba(255, 102, 0, 0.1);
+    position: relative;
+    color: #ccc;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #ff6600;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    text-shadow: 0 0 5px rgba(255, 102, 0, 0.5);
+}
+
+.close:hover {
+    color: #ff9900;
+    text-shadow: 0 0 10px rgba(255, 153, 0, 0.8);
+}
+
+.tokens-display {
+    margin: 15px 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff6600;
+    background-color: #222;
+    padding: 10px;
+    border-left: 3px solid #ff6600;
+    text-align: left;
+}
+
+.skins-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.skin-item {
+    width: 120px;
+    background-color: #222;
+    border: 1px solid #ff6600;
+    border-radius: 0;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.2);
+    transition: all 0.3s;
+}
+
+.skin-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(255, 102, 0, 0.5);
+    border-color: #ff9900;
+}
+
+.skin-preview {
+    height: 80px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.skin-preview.default {
+    background-color: #4CAF50;
+}
+
+.skin-preview.rainbow {
+    background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+}
+
+.skin-preview.gold {
+    background-color: #FFC107;
+}
+
+.skin-preview.neon {
+    background-color: #00FF00;
+    box-shadow: 0 0 10px #00FFFF;
+}
+
+.skin-preview.pixel {
+    background-color: #7986CB;
+    background-image: linear-gradient(45deg, #3F51B5 25%, transparent 25%, transparent 75%, #3F51B5 75%, #3F51B5),
+                      linear-gradient(45deg, #3F51B5 25%, transparent 25%, transparent 75%, #3F51B5 75%, #3F51B5);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+}
+
+.skin-info {
+    text-align: center;
+}
+
+.skin-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #ff6600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.skin-price {
+    color: #ccc;
+    margin-bottom: 8px;
+    font-size: 14px;
+    border-bottom: 1px dotted #333;
+    padding-bottom: 5px;
+}
+
+.skin-buy-btn, .skin-select-btn {
+    width: 100%;
+    padding: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.skin-buy-btn {
+    background-color: #333;
+    color: #ff6600;
+    border: 1px solid #ff6600;
+}
+
+.skin-buy-btn:hover {
+    background-color: #ff6600;
+    color: #000;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.7);
+}
+
+.skin-select-btn {
+    background-color: #333;
+    color: #00ccff;
+    border: 1px solid #00ccff;
+}
+
+.skin-select-btn:hover {
+    background-color: #00ccff;
+    color: #000;
+    box-shadow: 0 0 10px rgba(0, 204, 255, 0.7);
+}
+
+.skin-buy-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.skin-item.owned .skin-buy-btn {
+    display: none;
+}
+
+.skin-item:not(.owned) .skin-select-btn {
+    display: none;
+}
